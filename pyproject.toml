@@ -13,6 +13,7 @@ dependencies = [
     "playwright",
     "pydantic",
     "rapidocr",
+    "rich>=15.0.0",
     "schedule",
 ]
 
