@@ -1,16 +1,15 @@
+import asyncio
+
 from . import config
 from . import main as core_main
-from .game.zzz import main as zzz_main
 from .log import logger as log
-
-import asyncio
 
 
 async def main():
     accounts = config.config.game_accounts
-    input_id = await asyncio.to_thread(input, f"请输入要运行的账号id: ")
-    input_game = await asyncio.to_thread(input, f"请输入要运行的游戏: ")
-    input_server = await asyncio.to_thread(input, f"请输入要运行的服务器: ")
+    input_id = await asyncio.to_thread(input, "请输入要运行的账号id: ")
+    input_game = await asyncio.to_thread(input, "请输入要运行的游戏: ")
+    input_server = await asyncio.to_thread(input, "请输入要运行的服务器: ")
     for account in accounts:
         if (
             str(account.id) != input_id

@@ -1,8 +1,8 @@
 import asyncio
-import traceback
-from typing import Coroutine, Any
+from collections.abc import Coroutine
+from typing import Any
 
-from playwright.async_api import Page, expect, Locator
+from playwright.async_api import Locator, Page, expect
 
 from .log import logger as log
 
@@ -235,8 +235,8 @@ def add_background_task(corn: Coroutine[Any, Any, Any], task_name: str | None = 
         background_task.discard(t)
         try:
             t.result()
-        except Exception:
-            log.error(f"后台任务 {t.get_name()} 发生异常: {traceback.format_exc()}")
+        except Exception:  # noqa: BLE001
+            log.exception(f"后台任务 {t.get_name()} 发生异常:")
         else:
             log.info(
                 f"后台任务 {t.get_name()} 已完成，当前后台任务列表: {[t.get_name() for t in background_task]}"

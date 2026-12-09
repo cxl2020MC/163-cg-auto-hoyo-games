@@ -1,6 +1,5 @@
 import asyncio
 import base64
-import traceback
 from datetime import datetime
 from pathlib import Path
 
@@ -15,18 +14,17 @@ message_push_tasks = []
 
 
 async def _onebot_v11_push_message(group_id: int, message: str):
-    async with aiohttp.ClientSession() as session:
-        async with session.post(
-            f"{config.config.push_url}/send_group_msg",
-            headers={"Authorization": f"Bearer {config.config.push_token}"},
-            json={
-                "token": config.config.push_token,
-                "group_id": group_id,
-                "message": message,
-            },
-        ) as response:
-            response.raise_for_status()
-            return await response.json()
+    async with aiohttp.ClientSession() as session, session.post(
+        f"{config.config.push_url}/send_group_msg",
+        headers={"Authorization": f"Bearer {config.config.push_token}"},
+        json={
+            "token": config.config.push_token,
+            "group_id": group_id,
+            "message": message,
+        },
+    ) as response:
+        response.raise_for_status()
+        return await response.json()
 
 
 async def push_message(group_id: int | None, title: str, content: str):
@@ -39,9 +37,8 @@ async def push_message(group_id: int | None, title: str, content: str):
             content = f"{title}\n{content}"
             push_api_return = await _onebot_v11_push_message(group_id, content)
             log.info(f"消息推送成功，返回内容: {push_api_return}")
-        except Exception:
-            exc = traceback.format_exc()
-            log.error(f"推送消息失败: {exc}")
+        except Exception:  # noqa: BLE001
+            log.exception("推送消息失败")
 
 
 async def add_message(group_id: int | None, title: str, content: str):

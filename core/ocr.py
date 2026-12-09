@@ -13,8 +13,9 @@ engine = RapidOCR()
 _image_path = config.SCREENSHOT_PATH
 
 
-
-async def ocr_image_old(image_path: str | bytes = str(_image_path)) -> RapidOCROutput | None:
+async def ocr_image_old(
+    image_path: str | bytes = str(_image_path),
+) -> RapidOCROutput | None:
     result = await asyncio.to_thread(engine, image_path)
     print(result)
     await asyncio.to_thread(

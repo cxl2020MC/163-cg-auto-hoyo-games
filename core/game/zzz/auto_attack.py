@@ -1,12 +1,11 @@
 # import asyncio
 
+from enum import StrEnum
+
 from playwright.async_api import Page
 
-
-from ... import browser, config, utils, img_cv, retry
+from ... import browser, config, img_cv, retry, utils
 from ...log import logger as log
-
-from enum import StrEnum
 
 
 class Attack_Status(StrEnum):

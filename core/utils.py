@@ -1,6 +1,6 @@
 from playwright.async_api import Page
 
-from . import browser, config, img_cv, ocr, types, retry
+from . import browser, config, img_cv, ocr, retry, types
 from .log import logger as log
 
 

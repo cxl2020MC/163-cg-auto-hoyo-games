@@ -1,8 +1,7 @@
 from playwright.async_api import Page, async_playwright
 
-from . import browser, config
+from . import browser, config, ocr, utils
 from . import main as core_main
-from . import ocr, utils
 from .game.zzz import main as zzz_main
 from .log import logger as log
 

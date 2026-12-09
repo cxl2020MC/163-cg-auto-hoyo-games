@@ -1,8 +1,9 @@
-from typing import Any, Callable
-from enum import StrEnum
-from .log import logger as log
-
 import time
+from collections.abc import Callable
+from enum import StrEnum
+from typing import Any
+
+from .log import logger as log
 
 
 class RetryCountType(StrEnum):
@@ -49,9 +50,6 @@ def retry(
 
 def check_return_value(retry_value: Any = None):
     def check_result_func(result):
-        if result != retry_value:
-            return True
-        else:
-            return False
+        return result != retry_value
 
     return check_result_func

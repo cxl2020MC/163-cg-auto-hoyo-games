@@ -1,4 +1,3 @@
-import traceback
 from collections.abc import Awaitable, Callable
 
 from playwright.async_api import BrowserContext, Page, async_playwright
@@ -18,7 +17,7 @@ def get_game_main_func(
         case config.GameEnum.hsr:
             return hsr_main.main
         case _:
-            raise Exception(f"未找到游戏 {game_name} 的主函数")
+            raise ValueError(f"未找到游戏 {game_name} 的主函数")
 
 
 async def main():
@@ -30,9 +29,9 @@ async def main():
 
         try:
             await playwright_run(game_account.id, game_account, run_main_func)
-        except Exception as e:
-            log.error(
-                f"账号id为 {game_account.id} 的账号运行发生错误，错误信息: {traceback.format_exc()}"
+        except Exception:  # noqa: BLE001
+            log.exception(
+                f"账号id为 {game_account.id} 的账号运行发生错误"
             )
 
 

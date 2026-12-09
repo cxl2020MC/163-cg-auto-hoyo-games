@@ -2,7 +2,7 @@ from enum import StrEnum
 
 from playwright.async_api import Page
 
-from ... import browser, types, utils, retry
+from ... import browser, retry, types, utils
 from ...log import logger as log
 
 

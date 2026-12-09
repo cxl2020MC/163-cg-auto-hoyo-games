@@ -1,8 +1,8 @@
 from playwright.async_api import Page
 
-from ... import browser, config, push, utils, retry
+from ... import browser, config, push, retry, utils
 from ...log import logger as log
-from . import zzz_utils, auto_attack
+from . import auto_attack, zzz_utils
 
 
 async def main(page: Page, account: config._GameAccount):
@@ -30,9 +30,7 @@ async def goto_game_home(page: Page, account: config._GameAccount):
         elif await utils.match_ocr_txt(ocr_outputs, ["网络请求错误"]):
             log.warning("网络请求错误，尝试点击重试")
             await utils.ocr_click_txts(page, ocr_outputs, ["重试"], exact=True)
-        elif await utils.ocr_click_txts(
-            page, ocr_outputs, ["用户协议和隐私政策"]
-        ):
+        elif await utils.ocr_click_txts(page, ocr_outputs, ["用户协议和隐私政策"]):
             log.info("尝试同意用户协议和隐私政策")
             for _ in range(3):
                 await utils.click_cv_template_retry(
