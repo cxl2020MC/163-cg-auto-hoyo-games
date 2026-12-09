@@ -47,7 +47,7 @@ async def playwright_run(
             browser_data_path,
             headless=False,
             channel="msedge",
-            record_video_dir=f"data/videos/{id}",
+            record_video_dir=f"data/videos/{id}" if config.config.video_record else None,
             record_video_size={"width": 1280, "height": 720},
         )
 

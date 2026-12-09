@@ -36,6 +36,7 @@ class _Config(BaseModel):
     data_dir: str = "./data"
     push_token: str = ""
     push_url: str = ""
+    video_record: bool = True
     game_accounts: list[_GameAccount]
 
 
